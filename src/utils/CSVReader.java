@@ -10,14 +10,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Utilidad para leer los archivos CSV del sistema SITM-MIO
- */
+
 public class CSVReader {
 
-    /**
-     * Lee el archivo lines-241.csv y retorna una lista de líneas
-     */
+   
     public static List<Line> readLines(String filePath) throws IOException {
         List<Line> lines = new ArrayList<>();
         
@@ -39,14 +35,12 @@ public class CSVReader {
         return lines;
     }
 
-    /**
-     * Lee el archivo stops-241.csv y retorna una lista de paradas
-     */
+   
     public static List<Stop> readStops(String filePath) throws IOException {
         List<Stop> stops = new ArrayList<>();
         
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String headerLine = br.readLine(); // Saltar encabezado
+            String headerLine = br.readLine(); 
             String line;
             
             while ((line = br.readLine()) != null) {
@@ -64,14 +58,12 @@ public class CSVReader {
         return stops;
     }
 
-    /**
-     * Lee el archivo linestops-241.csv y retorna una lista de relaciones línea-parada
-     */
+   
     public static List<LineStop> readLineStops(String filePath) throws IOException {
         List<LineStop> lineStops = new ArrayList<>();
         
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String headerLine = br.readLine(); // Saltar encabezado
+            String headerLine = br.readLine(); 
             String line;
             
             while ((line = br.readLine()) != null) {
@@ -89,3 +81,4 @@ public class CSVReader {
         return lineStops;
     }
 }
+
